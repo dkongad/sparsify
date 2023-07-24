@@ -4,11 +4,9 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torch.autograd import Variable
-import matplotlib.pyplot as plt
-import os, sys
-import argparse
-import time
-from tqdm import tqdm
+
+
+
 
 ## deinfe the autoencoder
 class Autoencoder(nn.Module):
@@ -42,20 +40,33 @@ class ConvAutoencoder(nn.Module):
 	def __init__(self):
 		super(ConvAutoencoder,self).__init__()
 		self.encoder = nn.Sequential(
-			nn.Conv2d(1,16,3,stride=3,padding=1),
+			# size: batch x 3 x 32 x 32
+			#in_channels, out_channels, kernel_size, stride=1, padding=0, dilation=1, groups=1, bias=True
+			nn.Conv2d(3,16,3,stride=2,padding=1),
 			nn.ReLU(True),
+			# size: batch x 8 x 16 x 16
 			nn.MaxPool2d(2,stride=2),
-			nn.Conv2d(16,8,3,stride=2,padding=1),
+			# size: batch x 8 x 8 x 8
+			nn.Conv2d(16,8,3,stride=1,padding=1),
 			nn.ReLU(True),
-			nn.MaxPool2d(2,stride=1)
+			# size: batch x 8 x 8 x 8
+			nn.MaxPool2d(2,stride=2)
+			# size: batch x 8 x 4 x 4
 		)
+		## convtranspose2d output size = (input_size-1)*stride - 2*padding + kernel_size + output_padding
+		## H_out ​= (H_in​−1)*stride[0] − 2×padding[0] + dilation[0]×(kernel_size[0]−1) + output_padding[0] + 1
+
+
 		self.decoder = nn.Sequential(
 			nn.ConvTranspose2d(8,16,3,stride=2),
 			nn.ReLU(True),
-			nn.ConvTranspose2d(16,8,5,stride=3,padding=1),
+			# size: batch x 16 x 9 x 9
+			nn.ConvTranspose2d(16,8,5,stride=2,padding=2),
 			nn.ReLU(True),
-			nn.ConvTranspose2d(8,1,2,stride=2,padding=1),
+			# size: batch x 8 x 18 x 18
+			nn.ConvTranspose2d(8,3,2,stride=2,padding=1),
 			nn.Tanh()
+			# size: batch x 3 x 32 x 32
 		)
 	def forward(self,x):
 		encoded = self.encoder(x)
@@ -100,42 +111,3 @@ class VAE(nn.Module):
 
 
 
-
-## define the training function
-def train(model,train_loader,optimizer,epoch):
-	model.train()
-	train_loss = 0
-
-	pbar = tqdm(enumerate(train_loader),total=len(train_loader))
-	for batch_idx, (data, target) in pbar:
-		data = Variable(data)
-		optimizer.zero_grad()
-		batch_size = data.size()[0]
-		input = data.view(batch_size,-1)
-		encoded, decoded = model(input)
-		loss = F.mse_loss(decoded, input)
-		loss.backward()
-		train_loss += loss.item()
-		optimizer.step()
-		pbar.set_description('Train Epoch: {} [{}/{} ({:.0f}%)]\tLoss: {:.6f}'.format(
-			epoch, batch_idx * len(data), len(train_loader.dataset),
-			100. * batch_idx / len(train_loader),
-			loss.item() / len(data)))
-	train_loss /= len(train_loader)
-	print('====> Epoch: {} Average loss: {:.4f}'.format(
-		epoch, train_loss))
-	return train_loss
-
-## define the testing function
-def test(model,test_loader):
-	model.eval()
-	test_loss = 0
-	for data, _ in test_loader:
-		data = Variable(data, volatile=True)
-
-		input = data.view(data.size(0), -1)
-		encoded, decoded = model(input)
-		test_loss += F.mse_loss(decoded, input, size_average=False).item()
-	test_loss /= len(test_loader)
-	print('====> Test set loss: {:.4f}'.format(test_loss))
-	return test_loss, decoded

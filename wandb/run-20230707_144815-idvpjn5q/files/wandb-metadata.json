@@ -1,0 +1,42 @@
+{
+    "os": "macOS-10.16-x86_64-i386-64bit",
+    "python": "3.9.13",
+    "heartbeatAt": "2023-07-07T12:48:18.055558",
+    "startedAt": "2023-07-07T12:48:15.427110",
+    "docker": null,
+    "cuda": null,
+    "args": [],
+    "state": "running",
+    "program": "/Users/fionakong/Documents/GitHub/sparsify/wandb_run.py",
+    "codePath": "wandb_run.py",
+    "git": {
+        "remote": "https://github.com/dkongad/sparsify.git",
+        "commit": "d262ebb10efe04bae61004a607a4af06c1ba42de"
+    },
+    "email": "fkong1019@gmail.com",
+    "root": "/Users/fionakong/Documents/GitHub/sparsify",
+    "host": "MacBook-Pro-2.local",
+    "username": "fionakong",
+    "executable": "/Users/fionakong/opt/anaconda3/bin/python",
+    "cpu_count": 8,
+    "cpu_count_logical": 8,
+    "cpu_freq": {
+        "current": 2400,
+        "min": 2400,
+        "max": 2400
+    },
+    "cpu_freq_per_core": [
+        {
+            "current": 2400,
+            "min": 2400,
+            "max": 2400
+        }
+    ],
+    "disk": {
+        "total": 460.4317207336426,
+        "used": 269.0044593811035
+    },
+    "memory": {
+        "total": 32.0
+    }
+}
