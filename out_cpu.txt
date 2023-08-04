@@ -1,0 +1,47 @@
+wandb: Agent Starting Run: 4exq3jex with config:
+wandb: 	batch_size: 128
+wandb: 	bottleneck_size: 32
+wandb: 	epochs: 10
+wandb: 	learning_rate: 1e-05
+wandb: 	optimizer: adam
+wandb: 	save_model: True
+wandb: 	save_path: /home/kong/sparsify_models/AE/
+wandb: Currently logged in as: fkong1019. Use `wandb login --relogin` to force relogin
+wandb: - Waiting for wandb.init()...wandb: \ Waiting for wandb.init()...wandb: wandb version 0.15.7 is available!  To upgrade, please run:
+wandb:  $ pip install wandb --upgrade
+wandb: Tracking run with wandb version 0.15.4
+wandb: Run data is saved locally in /home/kong/sparsify/wandb/run-20230725_213931-4exq3jex
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run soft-sweep-15
+wandb: ⭐️ View project at https://wandb.ai/fkong1019/Sparsify
+wandb: 🧹 View sweep at https://wandb.ai/fkong1019/Sparsify/sweeps/glgd2nvb
+wandb: 🚀 View run at https://wandb.ai/fkong1019/Sparsify/runs/4exq3jex
+cpu
+Files already downloaded and verified
+Files already downloaded and verified
+Number of CIFAR10 train images: 50000
+Number of CIFAR10 test images: 10000
+/home/kong/sparsify/solver.py:47: UserWarning: volatile was removed and now has no effect. Use `with torch.no_grad():` instead.
+  data = Variable(data, volatile=True).to(device)
+/home/kong/anaconda3/lib/python3.8/site-packages/torch/nn/_reduction.py:42: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  warnings.warn(warning.format(ret))
+wandb: Waiting for W&B process to finish... (success).
+wandb: - 0.004 MB of 0.004 MB uploaded (0.000 MB deduped)wandb: \ 0.004 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: | 0.004 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: 
+wandb: Run history:
+wandb: batch loss █▂▂▂▂▂▂▂▂▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:      epoch ▁▂▃▃▄▅▆▆▇█
+wandb:  test_loss ▁
+wandb: train_loss █▃▂▂▂▂▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb: batch loss 0.01739
+wandb:      epoch 9
+wandb:  test_loss 6121.66606
+wandb: train_loss 0.01604
+wandb: 
+wandb: 🚀 View run soft-sweep-15 at: https://wandb.ai/fkong1019/Sparsify/runs/4exq3jex
+wandb: Synced 6 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20230725_213931-4exq3jex/logs
+wandb: Sweep Agent: Waiting for job.
+wandb: Sweep Agent: Exiting.
+====> Test set loss: 6121.6661

@@ -12,7 +12,8 @@ from tqdm import tqdm
 
 
 ## define the training function
-def train(model,train_loader,optimizer,epoch):
+def train(model,train_loader,optimizer,epoch,device):
+	model.to(device)
 	model.train()
 	train_loss = 0
 
@@ -21,7 +22,7 @@ def train(model,train_loader,optimizer,epoch):
 		data = Variable(data)
 		optimizer.zero_grad()
 		batch_size = data.size()[0]
-		input = data.view(batch_size,-1)
+		input = data.view(batch_size,-1).to(device)
 		encoded, decoded = model(input)
 		loss = F.mse_loss(decoded, input)
 		loss.backward()
@@ -36,12 +37,14 @@ def train(model,train_loader,optimizer,epoch):
 		epoch, train_loss))
 	return train_loss
 
+
+
 ## define the testing function
-def test(model,test_loader):
+def test(model,test_loader,device):
 	model.eval()
 	test_loss = 0
 	for data, _ in test_loader:
-		data = Variable(data, volatile=True)
+		data = Variable(data, volatile=True).to(device)
 
 		input = data.view(data.size(0), -1)
 		encoded, decoded = model(input)

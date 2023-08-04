@@ -1,0 +1,197 @@
+{
+    "os": "Linux-4.4.0-210-generic-x86_64-with-glibc2.10",
+    "python": "3.8.8",
+    "heartbeatAt": "2023-07-25T14:57:13.884444",
+    "startedAt": "2023-07-25T14:57:13.210255",
+    "docker": null,
+    "cuda": null,
+    "args": [],
+    "state": "running",
+    "program": "increase_dim.py",
+    "codePath": "increase_dim.py",
+    "git": {
+        "remote": "https://github.com/dkongad/sparsify.git",
+        "commit": "437e859ebf9d60a6edd384ae4035ab0b57656d08"
+    },
+    "email": "kong@fias.uni-frankfurt.de",
+    "root": "/home/kong/sparsify",
+    "host": "conan",
+    "username": "kong",
+    "executable": "/home/kong/anaconda3/bin/python",
+    "cpu_count": 32,
+    "cpu_count_logical": 32,
+    "cpu_freq": {
+        "current": 2300.165,
+        "min": 0.0,
+        "max": 0.0
+    },
+    "cpu_freq_per_core": [
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        },
+        {
+            "current": 2300.165,
+            "min": 0.0,
+            "max": 0.0
+        }
+    ],
+    "disk": {
+        "total": 2.8903961181640625,
+        "used": 1.5823440551757812
+    },
+    "memory": {
+        "total": 62.913185119628906
+    }
+}
