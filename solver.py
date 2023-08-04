@@ -120,12 +120,12 @@ def train_vae(model,train_loader,optimizer,epoch):
 		epoch, train_loss))
 	return train_loss
 
-def test_vae(model,test_loader):
+def test_vae(model,test_loader,device='cpu'):
 	model.eval()
 	test_loss = 0
 	for data, _ in test_loader:
 		with torch.no_grad():
-			input = data.view(data.size(0), -1)
+			input = data.view(data.size(0), -1).to(device)
 			decoded, mu, logvar = model(input)
 			test_loss += F.mse_loss(decoded, input, size_average=False).item()
 	test_loss /= len(test_loader)

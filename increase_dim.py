@@ -33,12 +33,15 @@ metric = {
     }
 sweep_config['metric'] = metric
 parameters_dict = {
+	'bottleneck_size': {
+        'values': [2,8,16,32,64,128,256]
+        },
 	'learning_rate': {
 		'values': [1e-4, 1e-5]
 		},
-    'bottleneck_size': {
-        'values': [2,8,16,32,64,128,256]
-        },
+	'architecture': {
+		'value': 'AE'
+		},
 	'batch_size': {
 		'value': 128
 		},
@@ -57,8 +60,8 @@ parameters_dict = {
     }
 sweep_config['parameters'] = parameters_dict
 
-# sweep_id = wandb.sweep(sweep_config, project="Sparsify")
-sweep_id = 'glgd2nvb'
+sweep_id = wandb.sweep(sweep_config, project="Sparsify")
+# sweep_id = 'glgd2nvb'
 wandb.agent(sweep_id, sweep_train_and_test,project="Sparsify")
 
 

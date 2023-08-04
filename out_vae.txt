@@ -1,0 +1,523 @@
+wandb: Agent Starting Run: 9gng04tc with config:
+wandb: 	architecture: VAE
+wandb: 	batch_size: 128
+wandb: 	bottleneck_size: 4
+wandb: 	epochs: 10
+wandb: 	learning_rate: 0.0001
+wandb: 	optimizer: adam
+wandb: 	save_model: True
+wandb: 	save_path: /home/kong/sparsify_models/VAE/
+wandb: Currently logged in as: fkong1019. Use `wandb login --relogin` to force relogin
+wandb: wandb version 0.15.8 is available!  To upgrade, please run:
+wandb:  $ pip install wandb --upgrade
+wandb: Tracking run with wandb version 0.15.4
+wandb: Run data is saved locally in /home/kong/sparsify/wandb/run-20230804_122200-9gng04tc
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run youthful-sweep-1
+wandb: ⭐️ View project at https://wandb.ai/fkong1019/Sparsify
+wandb: 🧹 View sweep at https://wandb.ai/fkong1019/Sparsify/sweeps/4cn09ykp
+wandb: 🚀 View run at https://wandb.ai/fkong1019/Sparsify/runs/9gng04tc
+Create sweep with ID: 4cn09ykp
+Sweep URL: https://wandb.ai/fkong1019/Sparsify/sweeps/4cn09ykp
+cpu
+Files already downloaded and verified
+Files already downloaded and verified
+Number of CIFAR10 train images: 50000
+Number of CIFAR10 test images: 10000
+/home/kong/anaconda3/lib/python3.8/site-packages/torch/nn/_reduction.py:42: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  warnings.warn(warning.format(ret))
+wandb: Waiting for W&B process to finish... (success).
+wandb: - 0.004 MB of 0.004 MB uploaded (0.000 MB deduped)wandb: \ 0.004 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: | 0.004 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: 
+wandb: Run history:
+wandb: batch loss █▅▁▂▃▂▂▃▂▂▃▁▂▂▂▂▁▂▂▁▃▂▂▃▂▁▁▂▂▂▂▂▂▂▃▂▁▂▁▂
+wandb:      epoch ▁▂▃▃▄▅▆▆▇█
+wandb:  test_loss ▁
+wandb: train_loss █▂▂▂▁▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb: batch loss 0.02713
+wandb:      epoch 9
+wandb:  test_loss 11485.35295
+wandb: train_loss 0.02967
+wandb: 
+wandb: 🚀 View run youthful-sweep-1 at: https://wandb.ai/fkong1019/Sparsify/runs/9gng04tc
+wandb: Synced 6 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20230804_122200-9gng04tc/logs
+wandb: Agent Starting Run: 59fbou6m with config:
+wandb: 	architecture: VAE
+wandb: 	batch_size: 128
+wandb: 	bottleneck_size: 4
+wandb: 	epochs: 10
+wandb: 	learning_rate: 1e-05
+wandb: 	optimizer: adam
+wandb: 	save_model: True
+wandb: 	save_path: /home/kong/sparsify_models/VAE/
+wandb: wandb version 0.15.8 is available!  To upgrade, please run:
+wandb:  $ pip install wandb --upgrade
+wandb: Tracking run with wandb version 0.15.4
+wandb: Run data is saved locally in /home/kong/sparsify/wandb/run-20230804_122802-59fbou6m
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run legendary-sweep-2
+wandb: ⭐️ View project at https://wandb.ai/fkong1019/Sparsify
+wandb: 🧹 View sweep at https://wandb.ai/fkong1019/Sparsify/sweeps/4cn09ykp
+wandb: 🚀 View run at https://wandb.ai/fkong1019/Sparsify/runs/59fbou6m
+====> Test set loss: 11485.3529
+cpu
+Files already downloaded and verified
+Files already downloaded and verified
+Number of CIFAR10 train images: 50000
+Number of CIFAR10 test images: 10000
+/home/kong/anaconda3/lib/python3.8/site-packages/torch/nn/_reduction.py:42: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  warnings.warn(warning.format(ret))
+wandb: Waiting for W&B process to finish... (success).
+wandb: - 0.004 MB of 0.004 MB uploaded (0.000 MB deduped)wandb: \ 0.004 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: | 0.022 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: / 0.022 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: 
+wandb: Run history:
+wandb: batch loss █▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:      epoch ▁▂▃▃▄▅▆▆▇█
+wandb:  test_loss ▁
+wandb: train_loss █▂▂▁▁▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb: batch loss 0.03035
+wandb:      epoch 9
+wandb:  test_loss 11875.95547
+wandb: train_loss 0.03064
+wandb: 
+wandb: 🚀 View run legendary-sweep-2 at: https://wandb.ai/fkong1019/Sparsify/runs/59fbou6m
+wandb: Synced 6 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20230804_122802-59fbou6m/logs
+wandb: Agent Starting Run: 7gla72ju with config:
+wandb: 	architecture: VAE
+wandb: 	batch_size: 128
+wandb: 	bottleneck_size: 8
+wandb: 	epochs: 10
+wandb: 	learning_rate: 0.0001
+wandb: 	optimizer: adam
+wandb: 	save_model: True
+wandb: 	save_path: /home/kong/sparsify_models/VAE/
+wandb: wandb version 0.15.8 is available!  To upgrade, please run:
+wandb:  $ pip install wandb --upgrade
+wandb: Tracking run with wandb version 0.15.4
+wandb: Run data is saved locally in /home/kong/sparsify/wandb/run-20230804_123353-7gla72ju
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run desert-sweep-3
+wandb: ⭐️ View project at https://wandb.ai/fkong1019/Sparsify
+wandb: 🧹 View sweep at https://wandb.ai/fkong1019/Sparsify/sweeps/4cn09ykp
+wandb: 🚀 View run at https://wandb.ai/fkong1019/Sparsify/runs/7gla72ju
+====> Test set loss: 11875.9555
+cpu
+Files already downloaded and verified
+Files already downloaded and verified
+Number of CIFAR10 train images: 50000
+Number of CIFAR10 test images: 10000
+/home/kong/anaconda3/lib/python3.8/site-packages/torch/nn/_reduction.py:42: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  warnings.warn(warning.format(ret))
+wandb: Waiting for W&B process to finish... (success).
+wandb: - 0.004 MB of 0.004 MB uploaded (0.000 MB deduped)wandb: \ 0.004 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: | 0.004 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: 
+wandb: Run history:
+wandb: batch loss █▄▃▂▁▂▂▁▂▂▁▂▂▂▂▂▁▁▁▂▁▁▂▁▁▁▁▁▁▂▂▂▁▂▁▁▁▂▁▁
+wandb:      epoch ▁▂▃▃▄▅▆▆▇█
+wandb:  test_loss ▁
+wandb: train_loss █▁▁▁▁▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb: batch loss 0.01928
+wandb:      epoch 9
+wandb:  test_loss 9184.67377
+wandb: train_loss 0.02353
+wandb: 
+wandb: 🚀 View run desert-sweep-3 at: https://wandb.ai/fkong1019/Sparsify/runs/7gla72ju
+wandb: Synced 6 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20230804_123353-7gla72ju/logs
+wandb: Agent Starting Run: cwb2n5cr with config:
+wandb: 	architecture: VAE
+wandb: 	batch_size: 128
+wandb: 	bottleneck_size: 8
+wandb: 	epochs: 10
+wandb: 	learning_rate: 1e-05
+wandb: 	optimizer: adam
+wandb: 	save_model: True
+wandb: 	save_path: /home/kong/sparsify_models/VAE/
+wandb: wandb version 0.15.8 is available!  To upgrade, please run:
+wandb:  $ pip install wandb --upgrade
+wandb: Tracking run with wandb version 0.15.4
+wandb: Run data is saved locally in /home/kong/sparsify/wandb/run-20230804_124016-cwb2n5cr
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run fine-sweep-4
+wandb: ⭐️ View project at https://wandb.ai/fkong1019/Sparsify
+wandb: 🧹 View sweep at https://wandb.ai/fkong1019/Sparsify/sweeps/4cn09ykp
+wandb: 🚀 View run at https://wandb.ai/fkong1019/Sparsify/runs/cwb2n5cr
+====> Test set loss: 9184.6738
+cpu
+Files already downloaded and verified
+Files already downloaded and verified
+Number of CIFAR10 train images: 50000
+Number of CIFAR10 test images: 10000
+/home/kong/anaconda3/lib/python3.8/site-packages/torch/nn/_reduction.py:42: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  warnings.warn(warning.format(ret))
+wandb: Waiting for W&B process to finish... (success).
+wandb: - 0.004 MB of 0.004 MB uploaded (0.000 MB deduped)wandb: \ 0.004 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: | 0.004 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: 
+wandb: Run history:
+wandb: batch loss █▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:      epoch ▁▂▃▃▄▅▆▆▇█
+wandb:  test_loss ▁
+wandb: train_loss █▃▂▂▁▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb: batch loss 0.02671
+wandb:      epoch 9
+wandb:  test_loss 9228.68917
+wandb: train_loss 0.02373
+wandb: 
+wandb: 🚀 View run fine-sweep-4 at: https://wandb.ai/fkong1019/Sparsify/runs/cwb2n5cr
+wandb: Synced 6 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20230804_124016-cwb2n5cr/logs
+wandb: Agent Starting Run: 6bf4krxn with config:
+wandb: 	architecture: VAE
+wandb: 	batch_size: 128
+wandb: 	bottleneck_size: 16
+wandb: 	epochs: 10
+wandb: 	learning_rate: 0.0001
+wandb: 	optimizer: adam
+wandb: 	save_model: True
+wandb: 	save_path: /home/kong/sparsify_models/VAE/
+wandb: wandb version 0.15.8 is available!  To upgrade, please run:
+wandb:  $ pip install wandb --upgrade
+wandb: Tracking run with wandb version 0.15.4
+wandb: Run data is saved locally in /home/kong/sparsify/wandb/run-20230804_124647-6bf4krxn
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run confused-sweep-5
+wandb: ⭐️ View project at https://wandb.ai/fkong1019/Sparsify
+wandb: 🧹 View sweep at https://wandb.ai/fkong1019/Sparsify/sweeps/4cn09ykp
+wandb: 🚀 View run at https://wandb.ai/fkong1019/Sparsify/runs/6bf4krxn
+====> Test set loss: 9228.6892
+cpu
+Files already downloaded and verified
+Files already downloaded and verified
+Number of CIFAR10 train images: 50000
+Number of CIFAR10 test images: 10000
+/home/kong/anaconda3/lib/python3.8/site-packages/torch/nn/_reduction.py:42: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  warnings.warn(warning.format(ret))
+wandb: Waiting for W&B process to finish... (success).
+wandb: 
+wandb: Run history:
+wandb: batch loss █▅▄▃▂▂▂▂▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▁▁▁▁▁▁▁▁▁▁
+wandb:      epoch ▁▂▃▃▄▅▆▆▇█
+wandb:  test_loss ▁
+wandb: train_loss █▂▁▁▁▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb: batch loss 0.01594
+wandb:      epoch 9
+wandb:  test_loss 6901.35005
+wandb: train_loss 0.01773
+wandb: 
+wandb: 🚀 View run confused-sweep-5 at: https://wandb.ai/fkong1019/Sparsify/runs/6bf4krxn
+wandb: Synced 6 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20230804_124647-6bf4krxn/logs
+wandb: Sweep Agent: Waiting for job.
+wandb: Job received.
+wandb: Agent Starting Run: g4zrbci4 with config:
+wandb: 	architecture: VAE
+wandb: 	batch_size: 128
+wandb: 	bottleneck_size: 16
+wandb: 	epochs: 10
+wandb: 	learning_rate: 1e-05
+wandb: 	optimizer: adam
+wandb: 	save_model: True
+wandb: 	save_path: /home/kong/sparsify_models/VAE/
+wandb: wandb version 0.15.8 is available!  To upgrade, please run:
+wandb:  $ pip install wandb --upgrade
+wandb: Tracking run with wandb version 0.15.4
+wandb: Run data is saved locally in /home/kong/sparsify/wandb/run-20230804_125334-g4zrbci4
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run clean-sweep-6
+wandb: ⭐️ View project at https://wandb.ai/fkong1019/Sparsify
+wandb: 🧹 View sweep at https://wandb.ai/fkong1019/Sparsify/sweeps/4cn09ykp
+wandb: 🚀 View run at https://wandb.ai/fkong1019/Sparsify/runs/g4zrbci4
+====> Test set loss: 6901.3501
+cpu
+Files already downloaded and verified
+Files already downloaded and verified
+Number of CIFAR10 train images: 50000
+Number of CIFAR10 test images: 10000
+/home/kong/anaconda3/lib/python3.8/site-packages/torch/nn/_reduction.py:42: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  warnings.warn(warning.format(ret))
+wandb: Waiting for W&B process to finish... (success).
+wandb: - 0.004 MB of 0.004 MB uploaded (0.000 MB deduped)wandb: \ 0.004 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: | 0.004 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: 
+wandb: Run history:
+wandb: batch loss █▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:      epoch ▁▂▃▃▄▅▆▆▇█
+wandb:  test_loss ▁
+wandb: train_loss █▃▂▂▂▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb: batch loss 0.01966
+wandb:      epoch 9
+wandb:  test_loss 7518.24671
+wandb: train_loss 0.01962
+wandb: 
+wandb: 🚀 View run clean-sweep-6 at: https://wandb.ai/fkong1019/Sparsify/runs/g4zrbci4
+wandb: Synced 6 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20230804_125334-g4zrbci4/logs
+wandb: Agent Starting Run: ej7zxwpv with config:
+wandb: 	architecture: VAE
+wandb: 	batch_size: 128
+wandb: 	bottleneck_size: 32
+wandb: 	epochs: 10
+wandb: 	learning_rate: 0.0001
+wandb: 	optimizer: adam
+wandb: 	save_model: True
+wandb: 	save_path: /home/kong/sparsify_models/VAE/
+wandb: wandb version 0.15.8 is available!  To upgrade, please run:
+wandb:  $ pip install wandb --upgrade
+wandb: Tracking run with wandb version 0.15.4
+wandb: Run data is saved locally in /home/kong/sparsify/wandb/run-20230804_130007-ej7zxwpv
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run graceful-sweep-7
+wandb: ⭐️ View project at https://wandb.ai/fkong1019/Sparsify
+wandb: 🧹 View sweep at https://wandb.ai/fkong1019/Sparsify/sweeps/4cn09ykp
+wandb: 🚀 View run at https://wandb.ai/fkong1019/Sparsify/runs/ej7zxwpv
+====> Test set loss: 7518.2467
+cpu
+Files already downloaded and verified
+Files already downloaded and verified
+Number of CIFAR10 train images: 50000
+Number of CIFAR10 test images: 10000
+/home/kong/anaconda3/lib/python3.8/site-packages/torch/nn/_reduction.py:42: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  warnings.warn(warning.format(ret))
+wandb: Waiting for W&B process to finish... (success).
+wandb: 
+wandb: Run history:
+wandb: batch loss █▅▄▃▃▃▂▂▂▂▂▂▂▂▁▂▁▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:      epoch ▁▂▃▃▄▅▆▆▇█
+wandb:  test_loss ▁
+wandb: train_loss █▃▂▂▁▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb: batch loss 0.01146
+wandb:      epoch 9
+wandb:  test_loss 4909.61154
+wandb: train_loss 0.01265
+wandb: 
+wandb: 🚀 View run graceful-sweep-7 at: https://wandb.ai/fkong1019/Sparsify/runs/ej7zxwpv
+wandb: Synced 6 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20230804_130007-ej7zxwpv/logs
+wandb: Agent Starting Run: 7lf0b0ga with config:
+wandb: 	architecture: VAE
+wandb: 	batch_size: 128
+wandb: 	bottleneck_size: 32
+wandb: 	epochs: 10
+wandb: 	learning_rate: 1e-05
+wandb: 	optimizer: adam
+wandb: 	save_model: True
+wandb: 	save_path: /home/kong/sparsify_models/VAE/
+wandb: wandb version 0.15.8 is available!  To upgrade, please run:
+wandb:  $ pip install wandb --upgrade
+wandb: Tracking run with wandb version 0.15.4
+wandb: Run data is saved locally in /home/kong/sparsify/wandb/run-20230804_130710-7lf0b0ga
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run ruby-sweep-8
+wandb: ⭐️ View project at https://wandb.ai/fkong1019/Sparsify
+wandb: 🧹 View sweep at https://wandb.ai/fkong1019/Sparsify/sweeps/4cn09ykp
+wandb: 🚀 View run at https://wandb.ai/fkong1019/Sparsify/runs/7lf0b0ga
+====> Test set loss: 4909.6115
+cpu
+Files already downloaded and verified
+Files already downloaded and verified
+Number of CIFAR10 train images: 50000
+Number of CIFAR10 test images: 10000
+/home/kong/anaconda3/lib/python3.8/site-packages/torch/nn/_reduction.py:42: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  warnings.warn(warning.format(ret))
+wandb: Waiting for W&B process to finish... (success).
+wandb: - 0.004 MB of 0.004 MB uploaded (0.000 MB deduped)wandb: \ 0.004 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: | 0.004 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: 
+wandb: Run history:
+wandb: batch loss █▂▂▂▂▂▂▂▁▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:      epoch ▁▂▃▃▄▅▆▆▇█
+wandb:  test_loss ▁
+wandb: train_loss █▃▂▂▂▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb: batch loss 0.0193
+wandb:      epoch 9
+wandb:  test_loss 7127.9493
+wandb: train_loss 0.01878
+wandb: 
+wandb: 🚀 View run ruby-sweep-8 at: https://wandb.ai/fkong1019/Sparsify/runs/7lf0b0ga
+wandb: Synced 6 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20230804_130710-7lf0b0ga/logs
+wandb: Agent Starting Run: 6107fgjt with config:
+wandb: 	architecture: VAE
+wandb: 	batch_size: 128
+wandb: 	bottleneck_size: 64
+wandb: 	epochs: 10
+wandb: 	learning_rate: 0.0001
+wandb: 	optimizer: adam
+wandb: 	save_model: True
+wandb: 	save_path: /home/kong/sparsify_models/VAE/
+wandb: wandb version 0.15.8 is available!  To upgrade, please run:
+wandb:  $ pip install wandb --upgrade
+wandb: Tracking run with wandb version 0.15.4
+wandb: Run data is saved locally in /home/kong/sparsify/wandb/run-20230804_131346-6107fgjt
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run gallant-sweep-9
+wandb: ⭐️ View project at https://wandb.ai/fkong1019/Sparsify
+wandb: 🧹 View sweep at https://wandb.ai/fkong1019/Sparsify/sweeps/4cn09ykp
+wandb: 🚀 View run at https://wandb.ai/fkong1019/Sparsify/runs/6107fgjt
+====> Test set loss: 7127.9493
+cpu
+Files already downloaded and verified
+Files already downloaded and verified
+Number of CIFAR10 train images: 50000
+Number of CIFAR10 test images: 10000
+/home/kong/anaconda3/lib/python3.8/site-packages/torch/nn/_reduction.py:42: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  warnings.warn(warning.format(ret))
+wandb: Waiting for W&B process to finish... (success).
+wandb: - 0.004 MB of 0.004 MB uploaded (0.000 MB deduped)wandb: \ 0.004 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: | 0.004 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: 
+wandb: Run history:
+wandb: batch loss █▆▄▃▃▂▂▂▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:      epoch ▁▂▃▃▄▅▆▆▇█
+wandb:  test_loss ▁
+wandb: train_loss █▃▂▂▂▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb: batch loss 0.01057
+wandb:      epoch 9
+wandb:  test_loss 4148.89585
+wandb: train_loss 0.01081
+wandb: 
+wandb: 🚀 View run gallant-sweep-9 at: https://wandb.ai/fkong1019/Sparsify/runs/6107fgjt
+wandb: Synced 6 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20230804_131346-6107fgjt/logs
+wandb: Agent Starting Run: fw3qkpxo with config:
+wandb: 	architecture: VAE
+wandb: 	batch_size: 128
+wandb: 	bottleneck_size: 64
+wandb: 	epochs: 10
+wandb: 	learning_rate: 1e-05
+wandb: 	optimizer: adam
+wandb: 	save_model: True
+wandb: 	save_path: /home/kong/sparsify_models/VAE/
+wandb: wandb version 0.15.8 is available!  To upgrade, please run:
+wandb:  $ pip install wandb --upgrade
+wandb: Tracking run with wandb version 0.15.4
+wandb: Run data is saved locally in /home/kong/sparsify/wandb/run-20230804_132045-fw3qkpxo
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run rural-sweep-10
+wandb: ⭐️ View project at https://wandb.ai/fkong1019/Sparsify
+wandb: 🧹 View sweep at https://wandb.ai/fkong1019/Sparsify/sweeps/4cn09ykp
+wandb: 🚀 View run at https://wandb.ai/fkong1019/Sparsify/runs/fw3qkpxo
+====> Test set loss: 4148.8959
+cpu
+Files already downloaded and verified
+Files already downloaded and verified
+Number of CIFAR10 train images: 50000
+Number of CIFAR10 test images: 10000
+/home/kong/anaconda3/lib/python3.8/site-packages/torch/nn/_reduction.py:42: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  warnings.warn(warning.format(ret))
+wandb: Waiting for W&B process to finish... (success).
+wandb: 
+wandb: Run history:
+wandb: batch loss █▂▂▂▂▂▂▂▂▁▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:      epoch ▁▂▃▃▄▅▆▆▇█
+wandb:  test_loss ▁
+wandb: train_loss █▃▂▂▂▂▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb: batch loss 0.01807
+wandb:      epoch 9
+wandb:  test_loss 7194.04705
+wandb: train_loss 0.01904
+wandb: 
+wandb: 🚀 View run rural-sweep-10 at: https://wandb.ai/fkong1019/Sparsify/runs/fw3qkpxo
+wandb: Synced 6 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20230804_132045-fw3qkpxo/logs
+wandb: Agent Starting Run: cbn0ixof with config:
+wandb: 	architecture: VAE
+wandb: 	batch_size: 128
+wandb: 	bottleneck_size: 128
+wandb: 	epochs: 10
+wandb: 	learning_rate: 0.0001
+wandb: 	optimizer: adam
+wandb: 	save_model: True
+wandb: 	save_path: /home/kong/sparsify_models/VAE/
+wandb: wandb version 0.15.8 is available!  To upgrade, please run:
+wandb:  $ pip install wandb --upgrade
+wandb: Tracking run with wandb version 0.15.4
+wandb: Run data is saved locally in /home/kong/sparsify/wandb/run-20230804_132706-cbn0ixof
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run splendid-sweep-11
+wandb: ⭐️ View project at https://wandb.ai/fkong1019/Sparsify
+wandb: 🧹 View sweep at https://wandb.ai/fkong1019/Sparsify/sweeps/4cn09ykp
+wandb: 🚀 View run at https://wandb.ai/fkong1019/Sparsify/runs/cbn0ixof
+====> Test set loss: 7194.0470
+cpu
+Files already downloaded and verified
+Files already downloaded and verified
+Number of CIFAR10 train images: 50000
+Number of CIFAR10 test images: 10000
+/home/kong/anaconda3/lib/python3.8/site-packages/torch/nn/_reduction.py:42: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  warnings.warn(warning.format(ret))
+wandb: Waiting for W&B process to finish... (success).
+wandb: 
+wandb: Run history:
+wandb: batch loss █▅▄▃▃▃▃▂▂▂▂▂▂▂▂▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:      epoch ▁▂▃▃▄▅▆▆▇█
+wandb:  test_loss ▁
+wandb: train_loss █▃▂▂▂▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb: batch loss 0.01275
+wandb:      epoch 9
+wandb:  test_loss 4029.57197
+wandb: train_loss 0.01054
+wandb: 
+wandb: 🚀 View run splendid-sweep-11 at: https://wandb.ai/fkong1019/Sparsify/runs/cbn0ixof
+wandb: Synced 6 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20230804_132706-cbn0ixof/logs
+wandb: Agent Starting Run: f62hlbcd with config:
+wandb: 	architecture: VAE
+wandb: 	batch_size: 128
+wandb: 	bottleneck_size: 128
+wandb: 	epochs: 10
+wandb: 	learning_rate: 1e-05
+wandb: 	optimizer: adam
+wandb: 	save_model: True
+wandb: 	save_path: /home/kong/sparsify_models/VAE/
+wandb: wandb version 0.15.8 is available!  To upgrade, please run:
+wandb:  $ pip install wandb --upgrade
+wandb: Tracking run with wandb version 0.15.4
+wandb: Run data is saved locally in /home/kong/sparsify/wandb/run-20230804_133445-f62hlbcd
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run graceful-sweep-12
+wandb: ⭐️ View project at https://wandb.ai/fkong1019/Sparsify
+wandb: 🧹 View sweep at https://wandb.ai/fkong1019/Sparsify/sweeps/4cn09ykp
+wandb: 🚀 View run at https://wandb.ai/fkong1019/Sparsify/runs/f62hlbcd
+====> Test set loss: 4029.5720
+cpu
+Files already downloaded and verified
+Files already downloaded and verified
+Number of CIFAR10 train images: 50000
+Number of CIFAR10 test images: 10000
+/home/kong/anaconda3/lib/python3.8/site-packages/torch/nn/_reduction.py:42: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  warnings.warn(warning.format(ret))
+wandb: Waiting for W&B process to finish... (success).
+wandb: - 0.004 MB of 0.004 MB uploaded (0.000 MB deduped)wandb: \ 0.004 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: | 0.004 MB of 0.023 MB uploaded (0.000 MB deduped)wandb: 
+wandb: Run history:
+wandb: batch loss █▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:      epoch ▁▂▃▃▄▅▆▆▇█
+wandb:  test_loss ▁
+wandb: train_loss █▃▂▂▂▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb: batch loss 0.01805
+wandb:      epoch 9
+wandb:  test_loss 7196.79345
+wandb: train_loss 0.01904
+wandb: 
+wandb: 🚀 View run graceful-sweep-12 at: https://wandb.ai/fkong1019/Sparsify/runs/f62hlbcd
+wandb: Synced 6 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20230804_133445-f62hlbcd/logs
+wandb: Sweep Agent: Waiting for job.
+wandb: Sweep Agent: Exiting.
+====> Test set loss: 7196.7934

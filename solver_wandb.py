@@ -11,9 +11,9 @@ import pickle
 import wandb
 from torchvision import datasets, transforms
 from torch.utils.data import DataLoader
-from autoencoder import Autoencoder
+from autoencoder import Autoencoder, VAE
 import torch.optim as optim
-from solver import  test
+from solver import  test_vae
 
 def build_dataloaders(batch_size):
 	# load the CIFAR10 dataset
@@ -29,11 +29,17 @@ def build_dataloaders(batch_size):
 	return train_loader, test_loader
 
 
-def build_network(bottleneck_dim, device):
-	n_input = 32*32*3
-	n_layers = 3
-	n_hidden_ls = [1028,256,bottleneck_dim]
-	model = Autoencoder(n_input,n_hidden_ls,n_layers)
+def build_network(bottleneck_dim, archetecture = 'AE', device='cpu'):
+	if archetecture == 'AE':
+		n_input = 32*32*3
+		n_layers = 3
+		n_hidden_ls = [1028,256,bottleneck_dim]
+		model = Autoencoder(n_input,n_hidden_ls,n_layers)
+	elif archetecture == 'VAE':
+		n_input = 32*32*3
+		n_layers = 2
+		n_hidden_ls = [1028,256]
+		model = VAE(n_input,n_hidden_ls,n_layers,bottleneck_dim)
 	return model.to(device)
         
 
@@ -47,18 +53,23 @@ def build_optimizer(model, optimizer, learning_rate):
 	return optimizer
 
 
-def train_epoch(network, loader, optimizer,device):
+def train_epoch(network, loader, optimizer,architecture, device):
 	cumu_loss = 0
 	for _, (data, target) in enumerate(loader):
 		
 		optimizer.zero_grad()
 		batch_size = data.size()[0]
-		input = data.view(batch_size,-1).to(device)
-		
 
-		# ➡ Forward pass
-		encoded, decoded = network(input)
-		loss = F.mse_loss(decoded, input)
+		if architecture == 'AE':
+			input = data.view(batch_size,-1).to(device)
+			# ➡ Forward pass
+			encoded, decoded = network(input)
+			loss = F.mse_loss(decoded, input)
+		elif architecture == 'VAE':
+			input = data.view(batch_size,-1).to(device)
+			# ➡ Forward pass
+			decoded, mu, logvar = network(input)
+			loss = F.mse_loss(decoded, input)
 
 		# ⬅ Backward pass + weight update
 		loss.backward()
@@ -82,20 +93,20 @@ def sweep_train_and_test(config=None):
 		config = wandb.config
 
 		train_loader, test_loader = build_dataloaders(config.batch_size)
-		network = build_network(config.bottleneck_size,device )
+		network = build_network(config.bottleneck_size,config.architecture, device )
 		optimizer = build_optimizer(network, config.optimizer, config.learning_rate)
 
 		for epoch in range(config.epochs):
-			avg_loss = train_epoch(network, train_loader, optimizer,device)
+			avg_loss = train_epoch(network, train_loader, optimizer,config.architecture,device)
 			wandb.log({"train_loss": avg_loss, "epoch": epoch})   
 
 		# test the trained model
-		test_loss, decoded, data = test(network,test_loader,device)
+		test_loss, decoded, data = test_vae(network,test_loader,device)
 		wandb.log({"test_loss": test_loss})
 
 		# save trained model as pkl
 		if config.save_model:
-			model_path = os.path.join(config.save_path,'autoencoder_bottleneck_dim_{}.pkl'.format(config.bottleneck_size))
+			model_path = os.path.join(config.save_path,'VAE_bottleneck_dim_{}.pkl'.format(config.bottleneck_size))
 			with open(model_path, 'wb') as f:
 				pickle.dump(network, f)
 		

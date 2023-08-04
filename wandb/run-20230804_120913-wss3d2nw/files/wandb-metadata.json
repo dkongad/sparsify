@@ -1,0 +1,197 @@
+{
+    "os": "Linux-4.4.0-210-generic-x86_64-with-glibc2.10",
+    "python": "3.8.8",
+    "heartbeatAt": "2023-08-04T10:09:13.811874",
+    "startedAt": "2023-08-04T10:09:13.063487",
+    "docker": null,
+    "cuda": null,
+    "args": [],
+    "state": "running",
+    "program": "increase_dim_vae.py",
+    "codePath": "increase_dim_vae.py",
+    "git": {
+        "remote": "https://github.com/dkongad/sparsify.git",
+        "commit": "be6c4e84ab2d6b5397fc4a8ab2c6fefe6416c5cd"
+    },
+    "email": "kong@fias.uni-frankfurt.de",
+    "root": "/home/kong/sparsify",
+    "host": "cyclops",
+    "username": "kong",
+    "executable": "/home/kong/anaconda3/bin/python",
+    "cpu_count": 16,
+    "cpu_count_logical": 32,
+    "cpu_freq": {
+        "current": 1468.75,
+        "min": 1400.0,
+        "max": 2200.0
+    },
+    "cpu_freq_per_core": [
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 2200.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1600.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 2200.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1600.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        },
+        {
+            "current": 1400.0,
+            "min": 1400.0,
+            "max": 2200.0
+        }
+    ],
+    "disk": {
+        "total": 2.8903961181640625,
+        "used": 1.5822601318359375
+    },
+    "memory": {
+        "total": 62.900726318359375
+    }
+}
