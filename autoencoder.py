@@ -75,17 +75,31 @@ class ConvAutoencoder(nn.Module):
 
 
 class VAE(nn.Module):
-	def __init__(self):
+	def __init__(self,n_input,n_hidden_ls,n_layers,n_latent):
 		super(VAE,self).__init__()
-		self.fc1 = nn.Linear(784,400)
-		self.fc21 = nn.Linear(400,20)
-		self.fc22 = nn.Linear(400,20)
-		self.fc3 = nn.Linear(20,400)
-		self.fc4 = nn.Linear(400,784)
+		self.encoder = nn.Sequential()
+		self.decoder = nn.Sequential()
+
+		for i in range(n_layers):
+			if i == 0:
+				self.encoder.add_module('encoder_{}'.format(i+1),nn.Linear(n_input,n_hidden_ls[i]))
+				self.decoder.add_module('decoder_{}'.format(i+1),nn.Linear(n_hidden_ls[n_layers-i-1],n_hidden_ls[n_layers-i-2]))
+			elif i == n_layers-1:
+				self.encoder.add_module('encoder_{}'.format(i+1),nn.Linear(n_hidden_ls[i-1],n_hidden_ls[i]))
+				self.decoder.add_module('decoder_{}'.format(i+1),nn.Linear(n_hidden_ls[n_layers-i-1],n_input))
+			else:
+				self.encoder.add_module('encoder_{}'.format(i+1),nn.Linear(n_hidden_ls[i-1],n_hidden_ls[i]))
+				self.decoder.add_module('decoder_{}'.format(i+1),nn.Linear(n_hidden_ls[n_layers-i-1],n_hidden_ls[n_layers-i-2]))
+		
+		self.fc1 = nn.Linear(n_hidden_ls[-1],n_latent)
+		self.fc2 = nn.Linear(n_hidden_ls[-1],n_latent)
+		self.fc3 = nn.Linear(n_latent,n_hidden_ls[-1])
+		
+
 
 	def encode(self,x):
-		h1 = F.relu(self.fc1(x))
-		return self.fc21(h1), self.fc22(h1)
+		h1 = F.relu(self.encoder(x))
+		return self.fc1(h1), self.fc2(h1)
 
 
 	def reparameterize(self,mu,logvar):
@@ -98,12 +112,16 @@ class VAE(nn.Module):
 
 	def decode(self,z):
 		h3 = F.relu(self.fc3(z))
-		return F.sigmoid(self.fc4(h3))
+		return self.decoder(h3)
 
+	
 
 	def forward(self,x):
-		mu, logvar = self.encode(x.view(-1,784))
+		# print('debug x',x.shape)
+		mu, logvar = self.encode(x)
+		# print('debug mu, logvar',mu.shape,logvar.shape)
 		z = self.reparameterize(mu,logvar)
+		# print('debug z',z.shape)
 		return self.decode(z), mu, logvar	
 
 
