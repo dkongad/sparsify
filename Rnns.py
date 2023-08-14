@@ -95,6 +95,10 @@ class RNNNet(nn.Module):
     def __init__(self, input_size, hidden_size, output_size, **kwargs):
         super().__init__()
 
+        # Store arguments
+        self.input_size = input_size
+        self.hidden_size = hidden_size
+
         # Continuous time RNN
         self.rnn = CTRNN(input_size, hidden_size, **kwargs)
         
@@ -104,4 +108,8 @@ class RNNNet(nn.Module):
     def forward(self, x):
         rnn_output, _ = self.rnn(x)
         out = self.fc(rnn_output)
-        return out, rnn_output
+        return  rnn_output,out 
+    
+    
+    def get_input_size(self):
+        return self.input_size

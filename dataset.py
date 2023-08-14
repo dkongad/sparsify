@@ -4,7 +4,6 @@ import pandas as pd
 from torch import nn, optim
 from torch.utils.data import Dataset, DataLoader
 import matplotlib.pyplot as plt
-from annoy import AnnoyIndex
 import torchvision
 from tqdm.notebook import tqdm
 from torchvision import datasets, transforms
@@ -60,29 +59,36 @@ class MNISTDataset(Dataset):
 
     def __getitem__(self, i):
         return self.dataset[i]
+
+def create_dataloader():
+    train_df = pd.read_csv('./data/MNIST_ORG/mnist_train.csv')
+    test_df = pd.read_csv('./data/MNIST_ORG/mnist_test.csv')
+    default_transform = transforms.Compose([
+        transforms.ToPILImage(),
+        transforms.ToTensor(),
+        transforms.Normalize(0.5, 0.5)
+    ])
+    train_dataset = MNISTDataset(train_df.iloc[:], default_transform)
+    test_dataset = MNISTDataset(test_df.iloc[:], default_transform)
+   
+    print('Number of MNIST train images: {}'.format(len(train_dataset)))
+    print('Number of Mnist test images: {}'.format(len(test_dataset)))
     
 
-minist_trainset = datasets.MNIST(root='./data', train=True, download=True, transform=transforms.ToTensor())
-minist_testset = datasets.MNIST(root='./data', train=False, download=True, transform=transforms.ToTensor())
-default_transform = transforms.Compose([
-    transforms.Normalize(0.5, 0.5)
-])
-train_dataset = MNISTDataset(minist_trainset, default_transform)
-test_dataset = MNISTDataset(minist_testset, default_transform)
-
-trainLoader = DataLoader(
-    train_dataset,
-    batch_size=64,
-    shuffle=True,
-    pin_memory=True,
-    num_workers=2,
-    prefetch_factor=100
-)
-valLoader = DataLoader(
-    test_dataset,
-    batch_size=64,
-    shuffle=True,
-    pin_memory=True,
-    num_workers=2,
-    prefetch_factor=100
-)
+    trainLoader = DataLoader(
+        train_dataset,
+        batch_size=128,
+        shuffle=True,
+        pin_memory=True,
+        num_workers=6,
+        prefetch_factor=100
+    )
+    testLoader = DataLoader(
+        test_dataset,
+        batch_size=128,
+        shuffle=True,
+        pin_memory=True,
+        num_workers=6,
+        prefetch_factor=100
+    )
+    return  trainLoader,testLoader
