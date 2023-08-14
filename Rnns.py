@@ -63,7 +63,8 @@ class CTRNN(nn.Module):
         
         # If hidden activity is not provided, initialize it
         if hidden is None:
-            hidden = self.init_hidden(input.shape).to(input.device)
+            dtype = input.dtype
+            hidden = self.init_hidden(input.shape).to(input.device).to(dtype)
 
         # Loop through time
         output = []

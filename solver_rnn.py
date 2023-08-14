@@ -27,7 +27,38 @@ def train_contrastive(model,train_loader,optimizer,epoch,device='cpu'):
 	train_loss = 0
 
 
-def train(model,train_loader,optimizer,epoch,device='cpu'):
+def make_seq_data(data,seq_len=30,method='repeat'):
+	'''
+	From:
+	'''
+	# data: (Batch, h,w)
+	# seq_len: int
+	# return: ( seq_len,Batch, n_in)
+	if len(data.shape) > 3:
+		data = data.squeeze()
+	batch_size,h,w = data.shape
+	if method == 'repeat':
+		additive_noise = np.random.normal(0,0.1,(seq_len,batch_size,h,w))
+		data = np.repeat(data[np.newaxis,:,:,:],seq_len,axis=0) + additive_noise
+		data = data.reshape(seq_len,batch_size,-1)
+	return data.double()
+
+
+def test(model,test_loader,seq_len,device='cpu'):
+	model.eval()
+	test_loss = 0
+	with torch.no_grad():
+		for data, _ in test_loader:
+			data = Variable(data)
+			input = make_seq_data(data,seq_len).to(device)
+			encoded, decoded = model(input)
+			test_loss += F.mse_loss(decoded, input, size_average=False).item()
+	test_loss /= len(test_loader)
+	print('====> Test set loss: {:.4f}'.format(test_loss))
+	return test_loss, decoded, data
+
+
+def train(model,train_loader,vali_loader,seq_len,optimizer,epoch,device='cpu'):
 	model.to(device)
 	model.train()
 	train_loss = 0
@@ -40,9 +71,12 @@ def train(model,train_loader,optimizer,epoch,device='cpu'):
 		
 		#batch_size,w,n_in = data.size()
 		# print('debug: data', data.shape)
-		input = torch.squeeze(data).swapaxes(0,1).to(device)# input: (Seq Len, Batch, Input size)
+		input = make_seq_data(data,seq_len).to(device)# input: (Seq Len, Batch, Input size)
 		# encoded: (Seq Len, Batch, Hidden size)
 		# decoded: (Seq Len, Batch, Input size)
+		# print('debug: input', input.dtype)
+		model = model.double()
+		input = input.double()
 		encoded, decoded = model(input)
 		dim += calculate_dimension(encoded.detach().cpu().numpy().reshape(-1,encoded.shape[-1]))
 		# print('debug: decoded', decoded.shape)
@@ -58,21 +92,8 @@ def train(model,train_loader,optimizer,epoch,device='cpu'):
 	train_loss /= len(train_loader)
 	print('====> Epoch: {} Average loss: {:.4f}'.format(
 		epoch, train_loss))
-	return train_loss, dim/len(train_loader)
-
-def test(model,test_loader,device='cpu'):
-	model.eval()
-	test_loss = 0
-	for data, _ in test_loader:
-		data = Variable(data, volatile=True).to(device)
-
-		input = torch.squeeze(data).swapaxes(0,1)
-		encoded, decoded = model(input)
-		test_loss += F.mse_loss(decoded, input, size_average=False).item()
-	test_loss /= len(test_loader)
-	print('====> Test set loss: {:.4f}'.format(test_loss))
-	return test_loss, decoded, data
-
-
+	# validate 
+	vali_loss, decoded, data = test(model,vali_loader,seq_len,device)
+	return train_loss, vali_loss, dim/len(train_loader)
 
 	
