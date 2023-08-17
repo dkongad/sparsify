@@ -57,8 +57,7 @@ def build_network(bottleneck_dim, architecture = 'AE', device='cpu'):
 		n_hidden_ls = [1028,256]
 		model = VAE(n_input,n_hidden_ls,n_layers,bottleneck_dim)
 	elif architecture == 'RNN-AE':
-		n_input = 32*32*3
-		n_layers = 2
+		n_input = 28*28
 		n_hidden = bottleneck_dim
 		model = RNNNet(n_input,n_hidden,n_input)
 	return model.to(device)
@@ -95,7 +94,7 @@ def train_epoch(network, train_loader, vali_loader, optimizer,architecture, devi
 			loss = F.mse_loss(decoded, input)
 			
 		elif architecture == 'RNN-AE':
-			input = make_seq_data(data)
+			input = make_seq_data(data).to(device)
 			# ➡ Forward pass
 			network = network.double()
 			input = input.double()
