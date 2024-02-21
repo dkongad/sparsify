@@ -1,5 +1,6 @@
 ## import libraries
 import numpy as np
+import h5py
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -58,42 +59,45 @@ def test(model,test_loader,seq_len,device='cpu'):
 	return test_loss, decoded, data
 
 
-def train(model,train_loader,vali_loader,seq_len,optimizer,epoch,device='cpu'):
+def train(model,train_loader,vali_loader,seq_len,optimizer,epoch,save_path=None,device='cpu'):
 	model.to(device)
 	model.train()
 	train_loss = 0
 	dim = 0
 
+	file_name = save_path + 'rnn_activations.h5'
 	pbar = tqdm(enumerate(train_loader),total=len(train_loader))
-	for batch_idx, (data, target) in pbar:
-		data = Variable(data) # data: (Batch, h,w)
-		optimizer.zero_grad()
-		
-		#batch_size,w,n_in = data.size()
-		# print('debug: data', data.shape)
-		input = make_seq_data(data,seq_len).to(device)# input: (Seq Len, Batch, Input size)
-		# encoded: (Seq Len, Batch, Hidden size)
-		# decoded: (Seq Len, Batch, Input size)
-		# print('debug: input', input.dtype)
-		model = model.double()
-		input = input.double()
-		encoded, decoded = model(input)
-		dim += calculate_dimension(encoded.detach().cpu().numpy().reshape(-1,encoded.shape[-1]))
-		# print('debug: decoded', decoded.shape)
-		# print('debug: encoded', encoded.shape)
-		loss = F.mse_loss(decoded, input)
-		loss.backward()
-		train_loss += loss.item()
-		optimizer.step()
-		pbar.set_description('Train Epoch: {} [{}/{} ({:.0f}%)]\tLoss: {:.6f}'.format(
-			epoch, batch_idx * len(data), len(train_loader.dataset),
-			100. * batch_idx / len(train_loader),
-			loss.item() / len(data)))
-	train_loss /= len(train_loader)
-	print('====> Epoch: {} Average loss: {:.4f}'.format(
-		epoch, train_loss))
-	# validate 
-	vali_loss, decoded, data = test(model,vali_loader,seq_len,device)
+	with h5py.File(file_name, 'w') as f:
+		for batch_idx, (data, target) in pbar:
+			data = Variable(data) # data: (Batch, h,w)
+			optimizer.zero_grad()
+			
+			#batch_size,w,n_in = data.size()
+			# print('debug: data', data.shape)
+			input = make_seq_data(data,seq_len).to(device)# input: (Seq Len, Batch, Input size)
+			# encoded: (Seq Len, Batch, Hidden size)
+			# decoded: (Seq Len, Batch, Input size)
+			# print('debug: input', input.dtype)
+			model = model.double()
+			input = input.double()
+			encoded, decoded = model(input)
+			dataset_name = f"epoch_{epoch}"
+			f.create_dataset(dataset_name, data=encoded.detach().cpu().numpy().reshape(-1,encoded.shape[-1]))
+			dim += calculate_dimension(encoded.detach().cpu().numpy().reshape(-1,encoded.shape[-1]))
+			# print('debug: decoded', decoded.shape)
+			# print('debug: encoded', encoded.shape)
+			loss = F.mse_loss(decoded, input)
+			loss.backward()
+			train_loss += loss.item()
+			optimizer.step()
+			pbar.set_description('Train Epoch: {} [{}/{} ({:.0f}%)]\tLoss: {:.6f}'.format(
+				epoch, batch_idx * len(data), len(train_loader.dataset),
+				100. * batch_idx / len(train_loader),
+				loss.item() / len(data)))
+		train_loss /= len(train_loader)
+		print('====> Epoch: {} Average loss: {:.4f}'.format(epoch, train_loss))
+		# validate 
+		vali_loss, decoded, data = test(model,vali_loader,seq_len,device)
 	return train_loss, vali_loss, dim/len(train_loader)
 
 	

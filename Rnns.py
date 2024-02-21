@@ -93,24 +93,45 @@ class RNNNet(nn.Module):
         out: tensor of shape (Seq Len, Batch, Output size)
         rnn_output: tensor of shape (Seq Len, Batch, Hidden size)
     """
-    def __init__(self, input_size, hidden_size, output_size, **kwargs):
+    def __init__(self, input_size, n_layers, n_hidden_ls,rnn_size, output_size, **kwargs):
         super().__init__()
 
         # Store arguments
-        self.input_size = input_size
-        self.hidden_size = hidden_size
+        self.input_size = input_size 
+        self.hidden_size = rnn_size
+
+        self.encoder = nn.Sequential()
+        self.decoder = nn.Sequential()
+
+        for i in range(n_layers):
+            if i == 0:
+                self.encoder.add_module('encoder_{}'.format(i+1),nn.Linear(input_size,n_hidden_ls[i]))
+                self.decoder.add_module('decoder_{}'.format(i+1),nn.Linear(n_hidden_ls[n_layers-i-1],n_hidden_ls[n_layers-i-2]))
+            elif i == n_layers-1:
+                self.encoder.add_module('encoder_{}'.format(i+1),nn.Linear(n_hidden_ls[i-1],n_hidden_ls[i]))
+                self.decoder.add_module('decoder_{}'.format(i+1),nn.Linear(n_hidden_ls[n_layers-i-1],input_size))
+            else:
+                self.encoder.add_module('encoder_{}'.format(i+1),nn.Linear(n_hidden_ls[i-1],n_hidden_ls[i]))
+                self.decoder.add_module('decoder_{}'.format(i+1),nn.Linear(n_hidden_ls[n_layers-i-1],n_hidden_ls[n_layers-i-2]))
 
         # Continuous time RNN
-        self.rnn = CTRNN(input_size, hidden_size, **kwargs)
+        self.rnn = CTRNN(n_hidden_ls[-1], rnn_size, **kwargs)
+
+        # Output layer
+        self.out = nn.Linear(rnn_size, n_hidden_ls[-1])
         
-        # Add an output layer
-        self.fc = nn.Linear(hidden_size, output_size)
+
 
     def forward(self, x):
+        # Encode
+        x = self.encoder(x)
+        # RNN
         rnn_output, _ = self.rnn(x)
-        out = self.fc(rnn_output)
+        y = self.out(rnn_output)
+        # Decode
+        out = self.decoder(y)
         return  rnn_output,out 
-    
-    
+
+
     def get_input_size(self):
         return self.input_size
