@@ -15,7 +15,7 @@ from autoencoder import Autoencoder, VAE
 from Rnns import RNNNet
 import torch.optim as optim
 from solver import  test_vae
-from solver_rnn import make_seq_data
+from solver_rnn import make_seq_data, test
 from dim import calculate_dimension
 
 def build_dataloaders(batch_size, dataset='cifar10'):
@@ -38,9 +38,9 @@ def build_dataloaders(batch_size, dataset='cifar10'):
 		print('Number of MNIST validation images: {}'.format(len(valset)))
 		print('Number of MNIST test images: {}'.format(len(testset)))
 
-	train_loader = DataLoader(trainset, batch_size=batch_size, shuffle=True, num_workers=8)
-	val_loader = DataLoader(valset, batch_size=batch_size, shuffle=False, num_workers=8)
-	test_loader = DataLoader(testset, batch_size=batch_size, shuffle=False, num_workers=8)
+	train_loader = DataLoader(trainset, batch_size=batch_size, shuffle=True, num_workers=12)
+	val_loader = DataLoader(valset, batch_size=batch_size, shuffle=False, num_workers=12)
+	test_loader = DataLoader(testset, batch_size=batch_size, shuffle=False, num_workers=12)
 
 	return train_loader, val_loader, test_loader
 
@@ -57,7 +57,7 @@ def build_network(bottleneck_dim, architecture = 'AE', device='cpu'):
 		n_hidden_ls = [1028,256]
 		model = VAE(n_input,n_hidden_ls,n_layers,bottleneck_dim)
 	elif architecture == 'RNN-AE':
-		n_input = 32*32*3
+		n_input = 28*28
 		n_layers = 2
 		n_hidden = bottleneck_dim
 		model = RNNNet(n_input,n_hidden,n_input)
@@ -95,7 +95,7 @@ def train_epoch(network, train_loader, vali_loader, optimizer,architecture, devi
 			loss = F.mse_loss(decoded, input)
 			
 		elif architecture == 'RNN-AE':
-			input = make_seq_data(data)
+			input = make_seq_data(data).to(device)
 			# ➡ Forward pass
 			network = network.double()
 			input = input.double()
@@ -110,7 +110,7 @@ def train_epoch(network, train_loader, vali_loader, optimizer,architecture, devi
 		optimizer.step()
 
 		wandb.log({"batch loss": loss.item()})
-	wandb.log({'avg dim': dim/len(train_loader)})
+	
 
 	# validation
 	vali_loss = 0
@@ -135,7 +135,7 @@ def train_epoch(network, train_loader, vali_loader, optimizer,architecture, devi
 			loss = F.mse_loss(decoded, input)
 		vali_loss += loss.item()
 
-	return cumu_loss / len(train_loader), vali_loss / len(vali_loader)
+	return cumu_loss / len(train_loader), vali_loss / len(vali_loader), dim/len(train_loader)
 
 
 
@@ -154,12 +154,18 @@ def sweep_train_and_test(config=None):
 		optimizer = build_optimizer(network, config.optimizer, config.learning_rate)
 
 		for epoch in range(config.epochs):
-			avg_train_loss, avg_vali_loss = train_epoch(network, train_loader,vali_loader, optimizer,config.architecture,device)
+			avg_train_loss, avg_vali_loss, dim = train_epoch(network, train_loader,vali_loader, optimizer,config.architecture,device)
 			wandb.log({"train_loss": avg_train_loss, "epoch": epoch})   
 			wandb.log({"vali_loss": avg_vali_loss, "epoch": epoch})
+			wandb.log({"dimension": dim, "epoch": epoch})
 
 		# test the trained model
-		test_loss, decoded, data = test_vae(network,test_loader,device)
+		if config.architecture == 'VAE':
+			test_loss, decoded, data = test_vae(network,test_loader,device)
+		elif config.architecture == 'RNN-AE':
+			seq_len = 30
+			test_loss, decoded, data = test(network,test_loader,seq_len,device)
+
 		wandb.log({"test_loss": test_loss})
 
 		# save trained model as pkl

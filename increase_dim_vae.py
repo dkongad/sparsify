@@ -39,6 +39,9 @@ parameters_dict = {
 	'learning_rate': {
 		'values': [1e-4, 1e-5]
 		},
+	'dataset': {
+		'value': 'cifar10'
+		},
 	'architecture': {
 		'value': 'VAE'
 		},

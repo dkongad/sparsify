@@ -20,6 +20,56 @@ def contrastive_loss(x1, x2, y, margin=2.0):
 	loss = y * diff + (1 - y) * torch.clamp(margin - diff, min=0.0)
 	return loss.mean()
 
+def make_contrastive_data(data,labels):
+	'''
+	From:
+	https://hackernoon.com/facial-similarity-with-siamese-networks-in-pytorch-9642aa9db2f7
+	'''
+	# data: (Batch, h,w)
+	# labels: (Batch,)
+	# return: (Batch, 2, h,w), (Batch,)
+	# data = data.squeeze()
+	# labels = labels.squeeze()
+	# print('debug: data', data.shape)
+	# print('debug: labels', labels.shape
+
+	batch_size,h,w = data.shape
+	contrastive_pairs = []
+	contrastive_labels = []
+	unique_labels = np.unique(labels)
+	for label in unique_labels:
+		idx = np.where(labels == label)[0]
+		data_group = data[idx]
+		# make positive pairs within the same group
+		positive_pairs = np.array([np.random.choice(data_group, 2, replace=False) for _ in range(len(idx))])
+		positive_pairs = positive_pairs.reshape(-1,2,data.shape[-1],data.shape[-2])
+		positive_labels = np.ones(len(positive_pairs))
+
+		# make negative pairs across different groups
+		data_out_group = data[np.where(labels != label)[0]]
+		# randomly select one from group and another out of group
+		negative_pairs = np.array([np.random.choice(data_group, 1) + np.random.choice(data_out_group, 1) for _ in range(len(idx))])
+		negative_pairs = negative_pairs.reshape(-1,2,data.shape[-1],data.shape[-2])
+		negative_labels = np.zeros(len(negative_pairs))
+
+		# concatenate positive and negative pairs
+		contrastive_pairs.append(np.concatenate([positive_pairs,negative_pairs],axis=0))
+		contrastive_labels.append(np.concatenate([positive_labels,negative_labels],axis=0))
+
+	contrastive_pairs = np.concatenate(contrastive_pairs,axis=0)
+	contrastive_labels = np.concatenate(contrastive_labels,axis=0)
+
+	# shuffle the pairs and labels together
+	idx = np.random.permutation(len(contrastive_pairs))
+	contrastive_pairs = contrastive_pairs[idx]
+	contrastive_labels = contrastive_labels[idx]
+
+	return contrastive_pairs, contrastive_labels
+
+
+
+
+
 
 def train_contrastive(model,train_loader,optimizer,epoch,device='cpu'):
 	model.to(device)
@@ -38,9 +88,15 @@ def make_seq_data(data,seq_len=30,method='repeat'):
 		data = data.squeeze()
 	batch_size,h,w = data.shape
 	if method == 'repeat':
-		additive_noise = np.random.normal(0,0.1,(seq_len,batch_size,h,w))
+		pixel_spread = data.max() - data.min()
+		sigma = pixel_spread/10
+		additive_noise = np.random.normal(0,sigma,(seq_len,batch_size,h,w))
 		data = np.repeat(data[np.newaxis,:,:,:],seq_len,axis=0) + additive_noise
 		data = data.reshape(seq_len,batch_size,-1)
+	if method == '0noise':
+		data = data.reshape(batch_size,-1)
+		data = np.repeat(data[np.newaxis,:,:],seq_len,axis=0)
+		
 	return data.double()
 
 
@@ -62,8 +118,9 @@ def train(model,train_loader,vali_loader,seq_len,optimizer,epoch,device='cpu'):
 	model.to(device)
 	model.train()
 	train_loss = 0
-	dim = 0
+	
 
+	rnn_activation = []
 	pbar = tqdm(enumerate(train_loader),total=len(train_loader))
 	for batch_idx, (data, target) in pbar:
 		data = Variable(data) # data: (Batch, h,w)
@@ -78,10 +135,12 @@ def train(model,train_loader,vali_loader,seq_len,optimizer,epoch,device='cpu'):
 		model = model.double()
 		input = input.double()
 		encoded, decoded = model(input)
-		dim += calculate_dimension(encoded.detach().cpu().numpy().reshape(-1,encoded.shape[-1]))
+		rnn_activation.append(encoded.detach().cpu().numpy().reshape(-1,encoded.shape[-1]))
+		# dim += calculate_dimension(encoded.detach().cpu().numpy().reshape(-1,encoded.shape[-1]))
 		# print('debug: decoded', decoded.shape)
 		# print('debug: encoded', encoded.shape)
-		loss = F.mse_loss(decoded, input)
+		input_0noise = make_seq_data(data,seq_len,method='0noise').to(device)
+		loss = F.mse_loss(decoded, input_0noise)
 		loss.backward()
 		train_loss += loss.item()
 		optimizer.step()
@@ -94,6 +153,6 @@ def train(model,train_loader,vali_loader,seq_len,optimizer,epoch,device='cpu'):
 		epoch, train_loss))
 	# validate 
 	vali_loss, decoded, data = test(model,vali_loader,seq_len,device)
-	return train_loss, vali_loss, dim/len(train_loader)
+	return train_loss, vali_loss, np.concatenate(rnn_activation,axis=0)
 
 	
