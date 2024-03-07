@@ -1,5 +1,6 @@
 ## import libraries
 import numpy as np
+import h5py
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -114,7 +115,7 @@ def test(model,test_loader,seq_len,device='cpu'):
 	return test_loss, decoded, data
 
 
-def train(model,train_loader,vali_loader,seq_len,optimizer,epoch,device='cpu'):
+def train(model,train_loader,vali_loader,seq_len,optimizer,epoch,save_path=None,device='cpu'):
 	model.to(device)
 	model.train()
 	train_loss = 0

@@ -1,5 +1,7 @@
 import numpy as np 
 import matplotlib.pyplot as plt
+import scipy
+import scipy.cluster.hierarchy as sch
 import os, sys
 import scipy.cluster.hierarchy as sch
 import pandas as pd
