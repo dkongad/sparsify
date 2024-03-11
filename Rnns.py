@@ -106,13 +106,19 @@ class RNNNet(nn.Module):
         for i in range(n_layers):
             if i == 0:
                 self.encoder.add_module('encoder_{}'.format(i+1),nn.Linear(input_size,n_hidden_ls[i]))
-                self.decoder.add_module('decoder_{}'.format(i+1),nn.Linear(n_hidden_ls[n_layers-i-1],n_hidden_ls[n_layers-i-2]))
-            elif i == n_layers-1:
-                self.encoder.add_module('encoder_{}'.format(i+1),nn.Linear(n_hidden_ls[i-1],n_hidden_ls[i]))
-                self.decoder.add_module('decoder_{}'.format(i+1),nn.Linear(n_hidden_ls[n_layers-i-1],input_size))
+                # self.decoder.add_module('decoder_{}'.format(i+1),nn.Linear(n_hidden_ls[n_layers-i-1],n_hidden_ls[n_layers-i-2]))
+            # elif i == n_layers-1:
+            #     self.encoder.add_module('encoder_{}'.format(i+1),nn.Linear(n_hidden_ls[i-1],n_hidden_ls[i]))
+            #     # self.decoder.add_module('decoder_{}'.format(i+1),nn.Linear(n_hidden_ls[n_layers-i-1],input_size))
             else:
                 self.encoder.add_module('encoder_{}'.format(i+1),nn.Linear(n_hidden_ls[i-1],n_hidden_ls[i]))
-                self.decoder.add_module('decoder_{}'.format(i+1),nn.Linear(n_hidden_ls[n_layers-i-1],n_hidden_ls[n_layers-i-2]))
+                # self.decoder.add_module('decoder_{}'.format(i+1),nn.Linear(n_hidden_ls[n_layers-i-1],n_hidden_ls[n_layers-i-2]))
+        n_hidden_ls_reversed = n_hidden_ls[::-1]
+        for j in range(n_layers):
+            if j == 0:
+                self.decoder.add_module('decoder_{}'.format(j+1),nn.Linear(n_hidden_ls_reversed[j],input_size))
+            else:
+                self.decoder.add_module('decoder_{}'.format(j+1),nn.Linear(n_hidden_ls_reversed[j],n_hidden_ls_reversed[j-1]))
 
         # Continuous time RNN
         self.rnn = CTRNN(n_hidden_ls[-1], rnn_size, **kwargs)
