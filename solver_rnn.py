@@ -156,4 +156,17 @@ def train(model,train_loader,vali_loader,seq_len,optimizer,epoch,save_path=None,
 	vali_loss, decoded, data = test(model,vali_loader,seq_len,device)
 	return train_loss, vali_loss, np.concatenate(rnn_activation,axis=0)
 
+def get_activation(model,data_loader,seq_len,device='cpu'):
+	model.eval()
+	model = model.double()
+	all_activation = []
+	with torch.no_grad():
+		for data, _ in data_loader:
+			data = Variable(data)
+			input = make_seq_data(data,seq_len).to(device)
+			encoded, decoded = model(input) 
+			all_activation.append(encoded.detach().cpu().numpy()) # (Seq Len, Batch, Hidden size)
+			
+			
+	return np.concatenate(all_activation,axis=1) # (Seq Len, ndata, Hidden size)
 	

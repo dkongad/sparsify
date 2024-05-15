@@ -43,4 +43,4 @@ def cluster_corr(corr_array, inplace=False):
     
     if isinstance(corr_array, pd.DataFrame):
         return corr_array.iloc[idx, :].T.iloc[idx, :]
-    return corr_array[idx, :][:, idx]
+    return corr_array[idx, :][:, idx],idx
