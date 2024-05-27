@@ -14,7 +14,7 @@ from torch.utils.data import DataLoader
 from autoencoder import Autoencoder, VAE
 from Rnns import RNNNet
 import torch.optim as optim
-from solver import  test_vae
+import solver
 from solver_rnn import make_seq_data, test
 from dim import calculate_dimension
 
@@ -45,18 +45,20 @@ def build_dataloaders(batch_size, dataset='cifar10'):
 	return train_loader, val_loader, test_loader
 
 
-def build_network(bottleneck_dim, architecture = 'AE', device='cpu'):
+def build_network(config, architecture = 'AE', device='cpu'):
 	if architecture == 'AE':
 		n_input = 32*32*3
-		n_layers = 3
-		n_hidden_ls = [1028,256,bottleneck_dim]
+		n_hidden_ls = config.n_hidden_ls
+		n_layers = len(n_hidden_ls)
 		model = Autoencoder(n_input,n_hidden_ls,n_layers)
 	elif architecture == 'VAE':
+		bottleneck_dim = config.n_hidden_ls[-1]
 		n_input = 32*32*3
 		n_layers = 2
 		n_hidden_ls = [1028,256]
 		model = VAE(n_input,n_hidden_ls,n_layers,bottleneck_dim)
 	elif architecture == 'RNN-AE':
+		bottleneck_dim = config.n_hidden_ls[-1]
 		n_input = 28*28
 		n_layers = 2
 		n_hidden = bottleneck_dim
@@ -150,7 +152,7 @@ def sweep_train_and_test(config=None):
 		config = wandb.config
 
 		train_loader,vali_loader, test_loader = build_dataloaders(config.batch_size, config.dataset)
-		network = build_network(config.bottleneck_size,config.architecture, device )
+		network = build_network(config,config.architecture, device )
 		optimizer = build_optimizer(network, config.optimizer, config.learning_rate)
 
 		for epoch in range(config.epochs):
@@ -161,10 +163,12 @@ def sweep_train_and_test(config=None):
 
 		# test the trained model
 		if config.architecture == 'VAE':
-			test_loss, decoded, data = test_vae(network,test_loader,device)
+			test_loss, decoded, data = solver.test_vae(network,test_loader,device)
 		elif config.architecture == 'RNN-AE':
 			seq_len = 30
 			test_loss, decoded, data = test(network,test_loader,seq_len,device)
+		elif config.architecture == 'AE':
+			test_loss, decoded, data = solver.test(network,test_loader,device)
 
 		wandb.log({"test_loss": test_loss})
 
