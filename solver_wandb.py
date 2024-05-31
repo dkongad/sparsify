@@ -38,16 +38,21 @@ def build_dataloaders(batch_size, dataset='cifar10'):
 		print('Number of MNIST validation images: {}'.format(len(valset)))
 		print('Number of MNIST test images: {}'.format(len(testset)))
 
-	train_loader = DataLoader(trainset, batch_size=batch_size, shuffle=True, num_workers=12)
-	val_loader = DataLoader(valset, batch_size=batch_size, shuffle=False, num_workers=12)
-	test_loader = DataLoader(testset, batch_size=batch_size, shuffle=False, num_workers=12)
+	train_loader = DataLoader(trainset, batch_size=batch_size, shuffle=True, num_workers=6)
+	val_loader = DataLoader(valset, batch_size=batch_size, shuffle=False, num_workers=6)
+	test_loader = DataLoader(testset, batch_size=batch_size, shuffle=False, num_workers=6)
 
 	return train_loader, val_loader, test_loader
 
 
 def build_network(config, architecture = 'AE', device='cpu'):
 	if architecture == 'AE':
-		n_input = 32*32*3
+		if config.dataset == 'cifar10':
+			# CIFAR10
+			n_input = 32*32*3
+		elif config.dataset == 'mnist':
+			# MNIST
+			n_input = 28*28
 		n_hidden_ls = config.n_hidden_ls
 		n_layers = len(n_hidden_ls)
 		model = Autoencoder(n_input,n_hidden_ls,n_layers)
@@ -66,10 +71,10 @@ def build_network(config, architecture = 'AE', device='cpu'):
 	return model.to(device)
         
 
-def build_optimizer(model, optimizer, learning_rate):
+def build_optimizer(model, optimizer, learning_rate,momentum=0.9):
 	if optimizer == "sgd":
 		optimizer = optim.SGD(model.parameters(),
-								lr=learning_rate, momentum=0.9)
+								lr=learning_rate, momentum=momentum)
 	elif optimizer == "adam":
 		optimizer = optim.Adam(model.parameters(),
 								lr=learning_rate)
@@ -153,7 +158,7 @@ def sweep_train_and_test(config=None):
 
 		train_loader,vali_loader, test_loader = build_dataloaders(config.batch_size, config.dataset)
 		network = build_network(config,config.architecture, device )
-		optimizer = build_optimizer(network, config.optimizer, config.learning_rate)
+		optimizer = build_optimizer(network,config.optimizer, config.learning_rate,config.momentum)
 
 		for epoch in range(config.epochs):
 			avg_train_loss, avg_vali_loss, dim = train_epoch(network, train_loader,vali_loader, optimizer,config.architecture,device)

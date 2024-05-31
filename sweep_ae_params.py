@@ -34,20 +34,23 @@ metric = {
 sweep_config['metric'] = metric
 parameters_dict = {
 	'dataset': {
-		'value': 'cifar10'
+		'value': 'mnist'
 		},
 	'n_hidden_ls': {
 		'values': [ 
-					[2056,1028,256,64],
-					[2056,1028,512,64],
-					[2056,1028,512,128,64]
+					[512,256,32],
+					[512,128,32],
+					[256,128,32]
 					]
 		},
 	# 'bottleneck_size': {
     #     'values': [2,8,16,32,64,128,256]
     #     },
 	'learning_rate': {
-		'values': [0.1,1e-2,6e-3,4e-3,2e-3,1e-3]
+		'values': [0.1,5e-2,1e-2,5e-3,1e-3]
+		},
+		'momentum': {
+		'values': [0.9,0.8,0.5,0.2]
 		},
 	'architecture': {
 		'value': 'AE'
@@ -56,7 +59,7 @@ parameters_dict = {
 		'value': 128
 		},
 	'epochs': {
-		'value': 10
+		'value': 15
 		},
 	'optimizer': {
 		'value': 'sgd'

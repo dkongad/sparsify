@@ -132,31 +132,35 @@ def divide_latent_tensor(tensor, new_dim):
 	return new_tensor
 
 def divide_enc_tensor(tensor, new_dim):
-    """
-    Multiplies the given tensor in a way that it matches the new_dim parameter.
-    Weights are just doubled as far as possible (integer multiple).
-    The rest of the values are drawn from a gaussian with mean and std based
-    on the values of the input tensor.
-    """
-    size = tensor.size()
-    old_dim, weight_size = size[0], size[1]
-    multiple = new_dim//old_dim
-    rest = new_dim%old_dim
+	"""
+	Multiplies the given tensor in a way that it matches the new_dim parameter.
+	Weights are just doubled as far as possible (integer multiple).
+	The rest of the values are drawn from a gaussian with mean and std based
+	on the values of the input tensor.
+	"""
+	size = tensor.size()
+	old_dim, weight_size = size[0], size[1]
+	multiple = new_dim//old_dim
+	rest = new_dim%old_dim
 
-    # Repeat the original tensor to construct the first 8 lines
-    div_tensor = torch.cat([tensor]*multiple, dim=0)
+	# Repeat the original tensor to construct the first 8 lines
+	div_tensor = torch.cat([tensor]*multiple, dim=0)
 
-    # Calculate mean and standard deviation of the original tensor
-    mean = tensor.view(-1).mean()
-    std_dev = tensor.std(dim=1).std()
+	# Calculate mean and standard deviation of the original tensor
+	mean = tensor.view(-1).mean()
+	std_dev = tensor.std(dim=1).std()
 
-    # Generate new samples based on a normal distribution with similar statistics
-    rest_samples = torch.normal(mean=mean, std=std_dev, size=(rest, weight_size))
-    # Concatenate the new samples to complete the final tensor
-    new_weights = torch.cat((div_tensor, rest_samples), dim=0)
-    if tensor.device.type == 'gpu':
-        new_weights.to('gpu')
-    return new_weights
+	# add noise to the new weights
+	noise = torch.normal(mean=mean, std=0.1*std_dev, size=(old_dim*(multiple-1), weight_size))
+	div_tensor[old_dim:] += noise
+
+	# Generate new samples based on a normal distribution with similar statistics
+	rest_samples = torch.normal(mean=mean, std=std_dev, size=(rest, weight_size))
+	# Concatenate the new samples to complete the final tensor
+	new_weights = torch.cat((div_tensor, rest_samples), dim=0)
+	if tensor.device.type == 'gpu':
+		new_weights.to('gpu')
+	return new_weights
 
 def cut_enc_tensor(tensor):
     cut_number = np.ceil(tensor.shape[0] * 0.1)
@@ -232,7 +236,7 @@ def dev_train_vali_all_epochs(model,size_ls,manner,train_loader,vali_loader,opti
 		else:
 			ae = develope_AE(new_n_hidden_ls,hyperparam,save_path=save_path,epoch=epoch,manner=manner)
 			optimizer = torch.optim.SGD(ae.parameters(),
-								lr=1e-3,momentum=0.9)
+								lr=1e-1,momentum=0.9)
 			
 		train_loss,train_loss_per_batch = train(ae,train_loader,optimizer,epoch,device)
 		vali_loss,_,_ = test(ae,vali_loader,device)

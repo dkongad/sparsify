@@ -38,6 +38,15 @@ class Autoencoder(nn.Module):
 		decoded = self.decoder(encoded)
 		return encoded, decoded
 	
+	def encode(self,x):
+		encoded = self.encoder(x)
+		return encoded
+	
+	def decode(self,x):
+		decoded = self.decoder(x)
+		return decoded
+
+	
 	def get_hyperparams(self):
 		params = {
 			'n_input': self.n_input,
