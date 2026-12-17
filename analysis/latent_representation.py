@@ -11,7 +11,7 @@ from torch.utils.data import DataLoader
 
 # load model
 home = os.path.expanduser('~')
-model_path = home + "/kong/sparsify_models/RNNAE/"
+model_path = os.path.join(home, "sparsify_models", "RNNAE") + "/"
 model = pickle.load(open(model_path + "RNN-AE_bottleneck_dim_4.pkl", "rb"))
 
 # load data

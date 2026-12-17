@@ -1,8 +1,22 @@
+# OS / macOS
+.DS_Store
+Thumbs.db
+
 # data
 data/
 
 # wandb logs
 wandb/
+
+# Temporary / partial downloads
+*.crdownload
+
+# Model checkpoints & local outputs
+*.pth
+*.pt
+*.pkl
+*.h5
+out_*.txt
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
