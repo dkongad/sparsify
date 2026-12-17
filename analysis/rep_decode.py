@@ -23,9 +23,10 @@ from sklearn.metrics import accuracy_score, classification_report
 
 
 # import the autoencoder
-from autoencoder import Autoencoder
-from solver import *
-from get_rf import find_last_epoch
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+from src.autoencoder import Autoencoder
+from src.solver import *
+from analysis.get_rf import find_last_epoch
 
 def create_dataloaders(data, labels, batch_size=32, test_size=0.2):
     # Ensure memory-efficient data types
@@ -178,8 +179,8 @@ if __name__ == "__main__":
 	device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 	# Load model 
-	modelpath = '/home/kong/sparsify_models/AE/MNIST/2024-09-24_105997/'
-	plotpath = '/home/kong/sparsify_plots/RF/decode/'
+	modelpath = os.path.expanduser('~') + '/sparsify_models/AE/MNIST/2024-09-24_105997/'
+	plotpath = os.path.expanduser('~') + '/sparsify_plots/RF/decode/'
 	if not os.path.exists(plotpath):
 		os.makedirs(plotpath)
 

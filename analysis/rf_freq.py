@@ -15,13 +15,14 @@ from torch.utils.data import DataLoader
 from torch.autograd import Variable
 from torchvision.utils import save_image
 
-sys.path.append('/home/kong/Activation-Maximization')
+sys.path.append(os.path.expanduser('~') + '/Activation-Maximization')
 import act_max_util as amu
 
 
 # import the autoencoder
-from autoencoder import Autoencoder
-from solver import *
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+from src.autoencoder import Autoencoder
+from src.solver import *
 
 def z_score(image):
 	"""
@@ -100,8 +101,8 @@ if __name__ == "__main__":
 	matplotlib.rcParams.update({'font.size': 16})
 
 	run_id = '2024-09-24_105997'
-	modelpath = '/home/kong/sparsify_models/AE/MNIST/{}/'.format(run_id)
-	plotpath = '/home/kong/sparsify_plots/RF/{}/'.format(run_id)
+	modelpath = os.path.expanduser('~') + '/sparsify_models/AE/MNIST/{}/'.format(run_id)
+	plotpath = os.path.expanduser('~') + '/sparsify_plots/RF/{}/'.format(run_id)
 	if not os.path.exists(plotpath):
 		os.makedirs(plotpath)
 

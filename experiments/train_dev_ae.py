@@ -15,8 +15,9 @@ from torchvision.utils import save_image
 
 
 # import the autoencoder
-from autoencoder import Autoencoder
-from solver import train_vali_all_epochs, dev_train_vali_all_epochs, test
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+from src.autoencoder import Autoencoder
+from src.solver import train_vali_all_epochs, dev_train_vali_all_epochs, test
 
 if __name__ == "__main__":
 	parser = argparse.ArgumentParser(description="Process arguments")

@@ -4,6 +4,7 @@ numpy
 scipy
 pandas
 scikit-learn
+umap-learn
 matplotlib
 h5py
 tqdm

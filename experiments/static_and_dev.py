@@ -79,7 +79,7 @@ optimizer = torch.optim.SGD(model.parameters(), lr=1e-3,momentum=0.9)
 
 #%% train static model
 n_epochs = 10
-train_losses, vali_losses = train_vali_all_epochs(model,train_loader,test_loader,optimizer,n_epochs,device,save_path=save_path+'Static/')
+train_losses, vali_losses, *_ = train_vali_all_epochs(model,train_loader,test_loader,optimizer,n_epochs,device,save_path=save_path+'Static/')
 
 # plot the training and validation losses
 fig = plt.figure()
@@ -111,7 +111,7 @@ model = Autoencoder(n_input,n_hidden_ls,n_layers)
 size_ls = [4,10,16,32,64]
 
 ## train dev model
-train_loss, test_loss = dev_train_vali_all_epochs(model,size_ls,'cell_division',\
+train_loss, test_loss, *_ = dev_train_vali_all_epochs(model,size_ls,'cell_division',\
                                                   train_loader,test_loader,optimizer,n_epochs,device,save_path=save_path+'Dev/{}/'.format('cell_division'))
 
 # plot the training losses

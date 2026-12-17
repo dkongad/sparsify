@@ -24,7 +24,8 @@ If you are looking specifically to reproduce the benchmarks and figures in the p
 ### 1. Developing Autoencoder (Dev-AE) Prototypes
 - **Bottleneck expansion** (`src/solver.py`): Prototypes comparing static autoencoders against developing autoencoders whose bottleneck grows over training epochs, including different growth strategies: random initialization (`naiv`) and weight-duplication / "cell-division" (`cell_division`) expansion schemes.
 
-- **Receptive field analysis** (`src/receptive_field.py`, `notebooks/developing_ae/rf_test.ipynb`): Linear receptive field estimation and activation maximization of bottleneck units in static vs. developing autoencoders.
+- **Receptive field & spatial-frequency analysis** (`src/receptive_field.py`, `analysis/get_rf.py`, `analysis/rf_freq.py`, `analysis/rf_epoch.py`, `notebooks/developing_ae/rf_test.ipynb`): Linear receptive field estimation, activation maximization across training epochs, and radially averaged spatial-frequency power spectra comparing static vs. developing autoencoders.
+- **Latent space decoding & visualizations** (`analysis/rep_decode.py`, `notebooks/developing_ae/decoding.ipynb`, `notebooks/developing_ae/plot4Bernstein.ipynb`): Downstream classification/decoding comparisons (SVM, logistic regression, MLP) and Bernstein 2024 summary figures.
 
 ### 2. Additional Explorations (Beyond the Paper)
 - **Continuous-Time RNN Autoencoders (CTRNN / RNN-AE)** (`src/rnns.py`, `src/solver_rnn.py`, `notebooks/rnn_ae/`): Exploring recurrent autoencoders trained on temporally repeated noisy MNIST sequences to study temporal dynamics, neuron-neuron correlations across training checkpoints, and latent space organization (`analysis/rnn_activations_corr.py`, `analysis/latent_representation.ipynb`).
@@ -48,11 +49,16 @@ sparsify/
 │   └── dataset.py                # Pairwise contrastive MNIST dataset helper
 ├── experiments/
 │   ├── static_and_dev.py         # Static vs. Developing AE comparison on CIFAR-10
+│   ├── train_dev_ae.py           # CLI script comparing Static vs. Developing AE on MNIST
 │   ├── sweep_ae_params.py        # W&B hyperparameter sweep for MNIST MLP AEs
 │   ├── increase_dim.py           # W&B bottleneck-size sweep (MLP AE)
 │   ├── increase_dim_vae.py       # W&B bottleneck-size sweep (VAE)
 │   └── increase_dim_rnnae.py     # W&B bottleneck-size sweep (RNN-AE)
 ├── analysis/
+│   ├── get_rf.py                 # Activation maximization & radial PSD RF comparison
+│   ├── rf_freq.py                # Spatial-frequency power spectrum analysis of RFs
+│   ├── rf_epoch.py               # Receptive field evolution across training epochs
+│   ├── rep_decode.py             # Downstream decoding accuracy (Static vs. Dev-AE)
 │   ├── rnn_activations_corr.py   # Cross-epoch RNN activation correlation plots
 │   ├── latent_representation.py  # Latent representation extraction script
 │   └── latent_representation.ipynb
@@ -61,6 +67,8 @@ sparsify/
 │   │   ├── train_AE_dev.ipynb        # Static vs. Dev-AE on CIFAR-10
 │   │   ├── train_AE_dev_mnist.ipynb  # Static vs. Dev-AE on MNIST
 │   │   ├── rf_test.ipynb             # Linear RF & activation maximization analysis
+│   │   ├── decoding.ipynb            # Latent representation decoding & UMAP/t-SNE
+│   │   ├── plot4Bernstein.ipynb      # Bernstein 2024 summary figure plots
 │   │   └── loss_compare.ipynb        # Training loss comparison plots
 │   ├── rnn_ae/
 │   │   ├── train_rnn_AE.ipynb            # CTRNN autoencoder training & diagnostics
