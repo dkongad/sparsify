@@ -59,9 +59,10 @@ def train_vali_all_epochs(model,train_loader,vali_loader,optimizer,n_epochs,devi
 			print('Weights saved.')
 	np.save(save_path + 'all_train_losses.npy',all_train_losses)
 	print('All train losses saved.')
-	return train_losses, vali_losses
+	return train_losses, vali_losses, all_train_losses
 
 def size_per_epoch(size_ls,n_epochs,type='step'):
+
 	if type == 'constant':
 		size_epoch = [size_ls[0]]*n_epochs
 	elif type == 'step':
@@ -223,7 +224,13 @@ def dev_train_vali_all_epochs(model,size_ls,manner,train_loader,vali_loader,opti
 	train_losses = []
 	all_train_losses = []
 	vali_losses = []
-	size_each_epoch = size_per_epoch(size_ls,n_epochs,type='step')
+	# size_each_epoch = size_per_epoch(size_ls,n_epochs,type='step')
+	size_each_epoch = [  4, 4, 4, 6, 6, 6,10,10,10,16,
+						16,16,16,20,20,20,20,24,24,24,
+						24,24,28,28,28,28,28,32,32,32,
+						32,32,32,32,32,32,32,32,32,32,
+						32,32,32,32,32,32,32]
+
 	np.save(save_path + 'size_each_epoch.npy',size_each_epoch)
 	hyperparam = model.get_hyperparams()
 
@@ -249,7 +256,7 @@ def dev_train_vali_all_epochs(model,size_ls,manner,train_loader,vali_loader,opti
 		print('Weights saved.')
 	np.save(save_path + 'all_train_losses.npy',all_train_losses)
 	print('All train losses saved.')
-	return train_losses, vali_losses
+	return train_losses, vali_losses, all_train_losses, ae
 
 
 
